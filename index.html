@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chalet Guest Preferences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f1e9; --card:#fffdf9; --ink:#1e292d; --muted:#5b686d; --line:#e2dccf;
+  --pine:#2e5b4f; --pine-d:#244a40; --pine-bg:#e5eee9; --snow:#ffffff;
+  --red:#a8261e; --red-bg:#fbebe9; --gold:#a97c2f; --gold-bg:#f7efdf;
+  --shadow:0 1px 2px rgba(30,41,45,.06),0 4px 16px rgba(30,41,45,.06);
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--pine)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(26px,5vw,38px)} h2{font-size:22px} h3{font-size:17px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.narrow{max-width:640px}
+.demo-bar{background:var(--ink);color:#e9e4da;font-size:13px;text-align:center;padding:6px 12px}
+.demo-bar a{color:#fff}
+.hero{position:relative;background:linear-gradient(180deg,#cfdde0 0%,#eef2f0 70%,var(--bg) 100%);overflow:hidden}
+.hero svg{display:block;width:100%;height:120px}
+.hero .wrap{padding-top:28px}
+.brand{font-family:var(--serif);font-size:15px;color:var(--pine-d);letter-spacing:.02em}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--pine);background:var(--pine);color:#fff;border-radius:999px;padding:10px 18px;font:600 14px var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--pine-d)}
+.btn.ghost{background:transparent;color:var(--pine)}
+.btn.ghost:hover{background:var(--pine-bg)}
+.btn.small{padding:6px 12px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step-n{width:30px;height:30px;border-radius:50%;background:var(--pine-bg);color:var(--pine-d);display:grid;place-items:center;font-weight:600;margin-bottom:8px}
+.pill-set{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:500 14px var(--sans);color:var(--ink);cursor:pointer}
+.pill:hover{border-color:var(--pine)}
+.pill.on{background:var(--pine);border-color:var(--pine);color:#fff}
+.pill.allergy.on{background:var(--red);border-color:var(--red)}
+label.q{display:block;font-weight:600;margin:0 0 8px}
+.field{margin:0 0 22px}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 8px}
+input[type=text],input[type=number],input[type=email],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px var(--sans);background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--pine-bg);border-color:var(--pine)}
+textarea{min-height:84px;resize:vertical}
+.num{display:flex;align-items:center;gap:8px;max-width:200px}
+.req{color:var(--red);font-weight:500;font-size:12px;margin-left:6px}
+.err{color:var(--red);font-size:13px;margin-top:6px}
+.progress{display:flex;gap:4px;margin:16px 0 20px}
+.progress span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.progress span.done{background:var(--pine)}
+.progress span.now{background:var(--gold)}
+.sec-head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.who{width:52px;height:52px;border-radius:50%;background:var(--gold-bg);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-weight:600;flex:none}
+.foot-nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.menu{font-family:var(--serif)}
+.menu h3{border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:18px;display:flex;justify-content:space-between;align-items:baseline}
+.menu h3 a{font:500 13px var(--sans)}
+.menu dl{margin:0;display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:4px 16px;font-family:var(--sans);font-size:14px}
+.menu dt{color:var(--muted)}
+.menu dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.status{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.s-in{background:var(--pine-bg);color:var(--pine-d)}
+.s-sent{background:var(--gold-bg);color:var(--gold)}
+.s-waiting{background:#eee9df;color:var(--muted)}
+.alert{background:var(--red-bg);border:1px solid #efc9c5;border-radius:14px;padding:16px 18px;margin:0 0 16px}
+.alert h3{color:var(--red)}
+.alert li{margin:4px 0}
+.red{color:var(--red);font-weight:600}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 18px;-webkit-overflow-scrolling:touch}
+.tab{border:0;background:none;padding:10px 14px;font:600 14px var(--sans);color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.on{color:var(--pine-d);border-bottom-color:var(--pine)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:0 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:var(--serif);font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--pine-bg);color:var(--pine-d);display:inline-grid;place-items:center;font-size:12px;font-weight:600;margin-right:8px;vertical-align:middle}
+.surprise{display:inline-block;background:var(--gold-bg);color:var(--gold);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;margin-left:6px}
+.guest-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.guest-row:last-child{border-bottom:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;max-width:calc(100% - 32px);pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.mgr{background:var(--gold-bg);border:1px solid #ead9b8;border-radius:14px;padding:16px 18px;margin:0 0 16px}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
+@media print{.demo-bar,.tabs,.no-print,footer{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo with a made-up chalet company and made-up guests. Answers stay in this browser. <a href="#" id="reset">Reset the demo</a></div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const KEY = "chalet-prefs-demo-v1";
+
+/* ---------- Questions ---------- */
+const ALLERGENS = ["Celery","Gluten","Crustaceans","Eggs","Fish","Lupin","Milk","Molluscs","Mustard","Tree nuts","Peanuts","Sesame","Soya","Sulphites","Other"];
+const isChild = a => a.kind === "Child (under 18)";
+const skiing = a => a.disc && a.disc !== "Not this trip";
+const needsSkis = a => skiing(a) && (a.hire === "Full hire" || a.hire === "Skis or board only");
+const needsBoots = a => skiing(a) && (a.hire === "Full hire" || a.hire === "Boots only");
+const hasAllergy = a => (a.allergies || []).some(x => x !== "None");
+
+const SECTIONS = [
+  {id:"about", title:"About you", who:"Host", lead:"So the team know who is who when you arrive.", fields:[
+    {k:"name", t:"text", l:"Your name", req:1},
+    {k:"known", t:"text", l:"What would you like us to call you?"},
+    {k:"kind", t:"choice", l:"Adult or child?", o:["Adult","Child (under 18)"], req:1},
+    {k:"age", t:"num", l:"Age", unit:"years", show:isChild, req:1}
+  ]},
+  {id:"diet", title:"Allergies and diet", who:"Chef", lead:"The chef reads this first. Please be exact.", fields:[
+    {k:"allergies", t:"allergy", l:"Any food allergies or intolerances?", req:1},
+    {k:"allergyDetail", t:"textarea", l:"Tell us more: how severe is it, and do you carry medication?", show:hasAllergy, req:1},
+    {k:"diet", t:"choice", l:"Your diet", o:["No special diet","Vegetarian","Vegan","Pescatarian","Halal","Kosher","Other"]},
+    {k:"dislikes", t:"text", l:"Anything you would rather not eat?"}
+  ]},
+  {id:"mornings", title:"Mornings", who:"Chef", lead:"Breakfast before the first lift.", fields:[
+    {k:"wake", t:"choice", l:"Usual breakfast time", o:["Before 7:30","7:30 to 8:30","8:30 to 9:30","After 9:30"]},
+    {k:"breakfast", t:"choice", l:"Breakfast you enjoy most", o:["Full cooked","Eggs your way","Continental","Something quick"]},
+    {k:"hot", t:"text", l:"Your morning drink, exactly as you like it"}
+  ]},
+  {id:"evening", title:"Après and dinner", who:"Host", lead:"Coming in off the hill, and the evening after.", fields:[
+    {k:"apres", t:"multi", l:"After skiing, you would like", o:["Afternoon tea and cake","Hot chocolate","Mulled wine","A beer by the fire","Hot tub","A nap"]},
+    {k:"kidsTea", t:"choice", l:"An early children's tea?", o:["Yes, around 17:30","No, dinner with the adults"], show:isChild},
+    {k:"wine", t:"choice", l:"Wine with dinner", o:["Red","White","Rosé","Any","No alcohol"], show:a => !isChild(a)},
+    {k:"drinks", t:"text", l:"Favourite drinks"}
+  ]},
+  {id:"ski", title:"On the mountain", who:"Ski", lead:"We book hire, lessons and lift passes before you arrive.", fields:[
+    {k:"disc", t:"choice", l:"Skiing or snowboarding?", o:["Ski","Snowboard","Not this trip"], req:1},
+    {k:"ability", t:"choice", l:"Your level", o:["First time","Beginner","Intermediate","Advanced","Expert and off-piste"], show:skiing, req:1},
+    {k:"lessons", t:"choice", l:"Lessons", o:["Ski school group","Private instructor","Mountain guide","No lessons"], show:skiing},
+    {k:"instructor", t:"text", l:"Anything your instructor or guide should know?", hint:"Recent injuries, or nerves about steep runs. This goes to the ski school.", show:a => skiing(a) && a.lessons && a.lessons !== "No lessons"},
+    {k:"hire", t:"choice", l:"Equipment", o:["Full hire","Skis or board only","Boots only","Own kit"], show:skiing, req:1},
+    {k:"height", t:"num", l:"Height", unit:"cm", show:needsSkis, req:1},
+    {k:"weight", t:"num", l:"Weight", unit:"kg", show:needsSkis, req:1, hint:"Only the ski shop sees this, to set your bindings."},
+    {k:"shoe", t:"num", l:"Shoe size", unit:"EU", show:needsBoots, req:1},
+    {k:"helmet", t:"choice", l:"Helmet", o:["Hire a helmet","Bringing my own"], show:skiing},
+    {k:"pass", t:"choice", l:"Lift pass", o:["Full area","Local area","No pass"], show:skiing}
+  ]},
+  {id:"room", title:"Your room", who:"Host", lead:"Small things that help you sleep.", fields:[
+    {k:"pillow", t:"choice", l:"Pillows", o:["Soft","Firm","Hypoallergenic","No preference"]},
+    {k:"temp", t:"choice", l:"Room temperature", o:["Cool","Warm","No preference"]},
+    {k:"roomNotes", t:"text", l:"Anything else for your room?"}
+  ]},
+  {id:"health", title:"Health and safety", who:"Mgr", lead:"Only the chalet manager sees this page.", fields:[
+    {k:"medical", t:"textarea", l:"Anything the team should know in an emergency?", hint:"Conditions, medication, recent injuries."},
+    {k:"emergency", t:"text", l:"Emergency contact who is not on the trip (name and phone)", show:a => !isChild(a)}
+  ]},
+  {id:"occasions", title:"Occasions", who:"Host", lead:"Anything to celebrate while you are with us?", fields:[
+    {k:"occasion", t:"textarea", l:"Birthday, anniversary or anything else during the stay?"},
+    {k:"surprise", t:"choice", l:"Is it a surprise?", o:["Yes, keep it quiet","No"], show:a => !!(a.occasion||"").trim()}
+  ]}
+];
+const FIELD = {}; SECTIONS.forEach(s => s.fields.forEach(f => FIELD[f.k] = f));
+
+/* ---------- Made-up booking ---------- */
+function seed(){
+  return {
+    code:"VS-0213", name:"The Bennett party", chalet:"Chalet Le Brisemont", resort:"Val Sorbière",
+    company:"Altisorbe Chalets", arrive:"2027-02-13", depart:"2027-02-20",
+    organiser:{name:"Claire Bennett", phone:"+44 7700 900123"},
+    travel:{arrFlight:"BA 2722 from London Heathrow", arrTime:"Sat 13 Feb, lands Geneva 11:40", depFlight:"BA 2729 to London Heathrow", depTime:"Sat 20 Feb, leaves Geneva 15:05", transfer:"Private minibus for 6, two child seats", luggage:"6 cases and 3 ski bags"},
+    guests:[
+      {id:"claire", name:"Claire Bennett", kind:"Adult", status:"in", a:{name:"Claire Bennett", known:"Claire", kind:"Adult", allergies:["None"], diet:"No special diet", dislikes:"Coriander", wake:"7:30 to 8:30", breakfast:"Continental", hot:"Flat white with oat milk", apres:["Afternoon tea and cake","Hot tub"], wine:"White", drinks:"Gin and tonic, sparkling water", disc:"Ski", ability:"Intermediate", lessons:"No lessons", hire:"Full hire", height:"168", weight:"61", shoe:"39", helmet:"Hire a helmet", pass:"Full area", pillow:"Soft", temp:"Cool", medical:"", emergency:"Ruth Hale (sister), +44 7700 900456", occasion:"Tom's 45th birthday on Tuesday 16 February. A cake at dinner would be lovely.", surprise:"Yes, keep it quiet"}},
+      {id:"tom", name:"Tom Bennett", kind:"Adult", status:"in", a:{name:"Tom Bennett", known:"Tom", kind:"Adult", allergies:["Peanuts"], allergyDetail:"Anaphylactic. Carries two adrenaline pens. Trace amounts are a problem, so please no peanut oil either.", diet:"No special diet", dislikes:"", wake:"Before 7:30", breakfast:"Full cooked", hot:"Black coffee", apres:["A beer by the fire"], wine:"Red", drinks:"Local beer, whisky", disc:"Snowboard", ability:"Advanced", lessons:"Mountain guide", hire:"Boots only", shoe:"44", helmet:"Bringing my own", pass:"Full area", pillow:"Firm", temp:"Cool", medical:"Peanut anaphylaxis, see allergies. Pens in his jacket and one in the room.", emergency:"Ruth Hale, +44 7700 900456", occasion:""}},
+      {id:"isla", name:"Isla Bennett", kind:"Child", age:9, status:"in", a:{name:"Isla Bennett", known:"Isla", kind:"Child (under 18)", age:"9", allergies:["None"], diet:"Vegetarian", dislikes:"Mushrooms", wake:"7:30 to 8:30", breakfast:"Something quick", hot:"Hot chocolate", apres:["Hot chocolate","Afternoon tea and cake"], kidsTea:"Yes, around 17:30", drinks:"Apple juice", disc:"Ski", ability:"Beginner", lessons:"Ski school group", hire:"Full hire", height:"134", weight:"29", shoe:"33", helmet:"Hire a helmet", pass:"Local area", pillow:"No preference", temp:"Warm", medical:"", occasion:""}},
+      {id:"max", name:"Max Bennett", kind:"Child", age:12, status:"in", a:{name:"Max Bennett", known:"Max", kind:"Child (under 18)", age:"12", allergies:["Milk"], allergyDetail:"Lactose intolerance. A little butter in baking is fine; no glasses of milk or cream sauces.", diet:"No special diet", dislikes:"", wake:"8:30 to 9:30", breakfast:"Eggs your way", hot:"", apres:["Hot tub","A nap"], kidsTea:"No, dinner with the adults", drinks:"Lemonade", disc:"Snowboard", ability:"Intermediate", lessons:"Private instructor", instructor:"Broke his left wrist last summer. It has healed, but go easy on the jumps.", hire:"Full hire", height:"152", weight:"41", shoe:"40", helmet:"Hire a helmet", pass:"Full area", pillow:"No preference", temp:"No preference", medical:"Broke his left wrist in July 2026. Fully healed.", occasion:""}},
+      {id:"priya", name:"Priya Shah", kind:"Adult", status:"sent", a:null},
+      {id:"daniel", name:"Daniel Shah", kind:"Adult", status:"waiting", a:null}
+    ]
+  };
+}
+
+/* ---------- State ---------- */
+let S;
+function load(){ try{ const v = JSON.parse(localStorage.getItem(KEY)); if(v && v.guests) return v; }catch(e){} return seed(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+S = load();
+const ui = {step:{}, tab:"overview", errors:{}};
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials = n => (n||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0].toUpperCase()).join("");
+const firstName = n => (n||"").split(/\s+/)[0] || "there";
+const shown = (f, a) => !f.show || f.show(a);
+const val = v => Array.isArray(v) ? v.join(", ") : (v == null ? "" : String(v));
+const blank = v => Array.isArray(v) ? v.length === 0 : !String(v == null ? "" : v).trim();
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtDate = iso => { const d = new Date(iso + "T12:00:00"); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const nights = () => Math.round((new Date(S.depart) - new Date(S.arrive)) / 864e5);
+const answered = () => S.guests.filter(g => g.status === "in");
+const missing = () => S.guests.filter(g => g.status !== "in");
+function show(v){ return blank(v) ? '<span class="muted">Not given</span>' : esc(val(v)); }
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3200); }
+function copy(text, msg){
+  const done = () => toast(msg);
+  try{ navigator.clipboard.writeText(text).then(done, fallback); }catch(e){ fallback(); }
+  function fallback(){ const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} ta.remove(); done(); }
+}
+const MOUNTAINS = `<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 78 L120 40 L210 70 L330 18 L430 64 L520 36 L640 82 L760 26 L880 70 L980 44 L1080 74 L1200 50 L1200 120Z" fill="#9fb7b6"/><path d="M300 30 L330 18 L360 32 L345 36 L330 30 L315 38Z M730 40 L760 26 L790 42 L772 44 L760 38 L746 46Z" fill="#fff"/><path d="M0 120 L0 96 L150 70 L260 92 L400 60 L560 98 L700 66 L860 100 L1000 74 L1200 96 L1200 120Z" fill="#6f8f8a"/><path d="M0 120 L0 108 L200 98 L420 112 L640 100 L900 114 L1200 102 L1200 120Z" fill="${'#f5f1e9'}"/></svg>`;
+function hero(title, sub){
+  return `<header class="hero"><div class="wrap"><div class="brand">${esc(S.company)} · ${esc(S.chalet)}, ${esc(S.resort)}</div><h1>${title}</h1>${sub ? `<p class="muted" style="margin:0">${sub}</p>` : ""}</div>${MOUNTAINS}</header>`;
+}
+const footer = () => `<footer class="wrap">Demo. ${esc(S.company)}, ${esc(S.chalet)}, ${esc(S.resort)} and every guest are made up. <a href="#tour">Back to the tour</a></footer>`;
+
+/* ---------- Tour ---------- */
+function viewTour(){
+  return `${hero("Guest preferences for chalet holidays", "What each guest likes, collected before they arrive and sent to the person who acts on it.")}
+  <main class="wrap">
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="card"><div class="step-n">1</div><h3>The chalet company makes the booking</h3><p class="muted small" style="margin:0">It sends one link to the group organiser. Nothing goes out automatically.</p></div>
+      <div class="card"><div class="step-n">2</div><h3>The organiser adds travel and the group</h3><p class="muted small" style="margin:0">Flights, transfers and luggage once for everyone, then a name for each guest. They can fill a guest in or send that guest a link.</p></div>
+      <div class="card"><div class="step-n">3</div><h3>Each guest answers on their phone</h3><p class="muted small" style="margin:0">About ten minutes. Only the name and allergies are required. The organiser can see who has answered. The answers go only to the chalet team.</p></div>
+      <div class="card"><div class="step-n">4</div><h3>Each team gets its own list</h3><p class="muted small" style="margin:0">Chef, host and ski shop each see what they need, allergies first. Answers are deleted 30 days after the stay unless the guest asks us to keep them.</p></div>
+    </div>
+    <div class="card">
+      <h2>Try it</h2>
+      <p class="muted">The booking is the Bennett party: six guests, ${nights()} nights from ${fmtDate(S.arrive)}. Four have answered.</p>
+      <div class="row">
+        <a class="btn" href="#organiser">Be the organiser</a>
+        <a class="btn" href="#guest/daniel">Be a guest (Daniel Shah)</a>
+        <a class="btn ghost" href="#team">See the chalet team's page</a>
+      </div>
+      <p class="muted small" style="margin:14px 0 0">Fill in Daniel's answers, then open the chalet team's page to see them arrive. The ski shop order and the chef's allergy list update as you go.</p>
+    </div>
+  </main>${footer()}`;
+}
+
+/* ---------- Organiser ---------- */
+function viewOrganiser(){
+  const T = S.travel;
+  const tf = (k, l) => `<div class="field"><label class="q" for="t-${k}">${l}</label><input type="text" id="t-${k}" data-travel="${k}" value="${esc(T[k])}"></div>`;
+  const rows = S.guests.map(g => {
+    const st = g.status === "in" ? '<span class="status s-in">Answers in</span>' : g.status === "sent" ? '<span class="status s-sent">Link sent</span>' : '<span class="status s-waiting">Not started</span>';
+    const age = g.kind === "Child" && g.age ? `, ${esc(g.age)}` : "";
+    return `<div class="guest-row"><div><span class="avatar">${esc(initials(g.name))}</span><b>${esc(g.name)}</b><span class="muted small">${g.kind === "Child" ? " (child" + age + ")" : ""}</span> &nbsp;${st}</div>
+      <div class="row">${g.status === "in" ? `<a class="btn small ghost" href="#guest/${g.id}">Change</a>` : `<a class="btn small ghost" href="#guest/${g.id}">Fill in for them</a><button class="btn small" data-link="${g.id}">Send ${esc(firstName(g.name))} a link</button>`}</div></div>`;
+  }).join("");
+  return `${hero(`Welcome, ${esc(firstName(S.organiser.name))}`, `${esc(S.name)} · ${fmtDate(S.arrive)} to ${fmtDate(S.depart)} · ${nights()} nights`)}
+  <main class="wrap narrow">
+    <div class="card">
+      <h2>Arriving and leaving</h2>
+      <p class="muted small">Once for the whole group. We arrange the transfer from this.</p>
+      ${tf("arrFlight","Arrival flight")}${tf("arrTime","Arrival day and time")}${tf("depFlight","Departure flight")}${tf("depTime","Departure day and time")}${tf("transfer","Transfer")}${tf("luggage","Luggage and ski bags")}
+    </div>
+    <div class="card">
+      <h2>Your group</h2>
+      <p class="muted small">You can see who has answered. Each guest's answers go only to the chalet team.</p>
+      ${rows}
+      <div class="row" style="margin-top:14px"><input type="text" id="new-guest" placeholder="Add a guest's name" style="flex:1;min-width:180px"><button class="btn small" id="add-guest">Add</button></div>
+    </div>
+    <div class="card">
+      <h3>One link for everyone</h3>
+      <p class="muted small">Easier for a big group: share one link in the group chat and each person adds their own name.</p>
+      <button class="btn ghost small" id="party-link">Copy the group link</button>
+    </div>
+  </main>${footer()}`;
+}
+
+/* ---------- Guest ---------- */
+function draftFor(g){
+  if(!g.draft) g.draft = Object.assign({name:g.name, kind:g.kind === "Child" ? "Child (under 18)" : "Adult", age:g.age ? String(g.age) : ""}, g.a || {});
+  return g.draft;
+}
+function fieldHtml(f, a){
+  const v = a[f.k], err = ui.errors[f.k] ? `<div class="err">${esc(ui.errors[f.k])}</div>` : "";
+  const lab = `<label class="q" ${f.t === "text" || f.t === "textarea" || f.t === "num" ? `for="f-${f.k}"` : ""}>${esc(f.l)}${f.req ? '<span class="req">Required</span>' : ""}</label>${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ""}`;
+  let input = "";
+  if(f.t === "text") input = `<input type="text" id="f-${f.k}" data-k="${f.k}" value="${esc(v)}">`;
+  else if(f.t === "textarea") input = `<textarea id="f-${f.k}" data-k="${f.k}">${esc(v)}</textarea>`;
+  else if(f.t === "num") input = `<div class="num"><input type="number" inputmode="numeric" id="f-${f.k}" data-k="${f.k}" value="${esc(v)}"><span class="muted">${esc(f.unit)}</span></div>`;
+  else if(f.t === "choice") input = `<div class="pill-set" role="radiogroup">${f.o.map(o => `<button type="button" class="pill${v === o ? " on" : ""}" data-pick="${f.k}" data-v="${esc(o)}" aria-pressed="${v === o}">${esc(o)}</button>`).join("")}</div>`;
+  else if(f.t === "multi") input = `<div class="pill-set">${f.o.map(o => { const on = (v||[]).includes(o); return `<button type="button" class="pill${on ? " on" : ""}" data-toggle="${f.k}" data-v="${esc(o)}" aria-pressed="${on}">${esc(o)}</button>`; }).join("")}</div>`;
+  else if(f.t === "allergy"){
+    const arr = v || [];
+    input = `<div class="pill-set"><button type="button" class="pill${arr.includes("None") ? " on" : ""}" data-allergy="None" aria-pressed="${arr.includes("None")}">No allergies</button>${ALLERGENS.map(o => { const on = arr.includes(o); return `<button type="button" class="pill allergy${on ? " on" : ""}" data-allergy="${esc(o)}" aria-pressed="${on}">${esc(o)}</button>`; }).join("")}</div>`;
+  }
+  return `<div class="field">${lab}${input}${err}</div>`;
+}
+function viewGuest(id){
+  const g = S.guests.find(x => x.id === id);
+  if(!g) return `${hero("Link not found")}<main class="wrap"><a href="#tour">Back to the tour</a></main>`;
+  const a = draftFor(g), step = ui.step[id] || 0, n = SECTIONS.length;
+  const prog = `<div class="progress">${Array.from({length:n + 1}, (_, i) => `<span class="${i < step ? "done" : i === step ? "now" : ""}"></span>`).join("")}</div>`;
+  if(step > n){
+    return `${hero(`Thank you, ${esc(firstName(a.known || a.name))}`, "The chalet team have your answers.")}
+    <main class="wrap narrow"><div class="card"><p>You can change your answers at any time before ${fmtDate(S.arrive)}. They are deleted 30 days after the stay unless you asked us to keep them.</p>
+    <div class="row"><button class="btn ghost" data-go="0">Change my answers</button><a class="btn" href="#team">See what the chalet team sees</a></div>
+    <p class="muted small" style="margin:14px 0 0">In the real system a guest would not see the team's page. It is here so you can follow the answers through.</p></div></main>${footer()}`;
+  }
+  if(step === n){
+    const secs = SECTIONS.map((s, i) => {
+      const items = s.fields.filter(f => shown(f, a) && !blank(a[f.k])).map(f => `<dt>${esc(f.l)}</dt><dd>${f.k === "allergies" || f.k === "allergyDetail" ? `<span class="${hasAllergy(a) ? "red" : ""}">${esc(f.k === "allergies" && !hasAllergy(a) ? "No allergies" : val(a[f.k]))}</span>` : esc(val(a[f.k]))}${f.unit ? " " + esc(f.unit) : ""}</dd>`).join("");
+      return `<h3>${esc(s.title)} <a href="#" data-go="${i}">Change</a></h3>${items ? `<dl>${items}</dl>` : '<p class="muted small" style="font-family:var(--sans)">Nothing added.</p>'}`;
+    }).join("");
+    return `${hero("Read it through", `${esc(a.name || g.name)} · ${esc(S.name)}`)}
+    <main class="wrap narrow">${prog}<div class="card menu">${secs}</div>
+    <label class="card row" style="cursor:pointer"><input type="checkbox" id="keep" ${a.keep ? "checked" : ""}> <span>Keep my answers for my next stay with ${esc(S.company)}. Without this tick they are deleted 30 days after the stay.</span></label>
+    <div class="foot-nav"><button class="btn ghost" data-go="${n - 1}">Back</button><button class="btn" id="send">Send to the chalet team</button></div></main>${footer()}`;
+  }
+  const s = SECTIONS[step];
+  return `${hero(step === 0 ? `Hello${a.name ? ", " + esc(firstName(a.name)) : ""}` : esc(s.title), `${esc(S.name)} · ${fmtDate(S.arrive)} · part ${step + 1} of ${n}`)}
+  <main class="wrap narrow">${prog}
+    <div class="card"><div class="sec-head"><div class="who">${esc(s.who)}</div><div><h2 style="margin:0">${esc(s.title)}</h2><div class="muted small">${esc(s.lead)}</div></div></div>
+    ${s.fields.filter(f => shown(f, a)).map(f => fieldHtml(f, a)).join("")}
+    </div>
+    <div class="foot-nav">${step > 0 ? `<button class="btn ghost" data-go="${step - 1}">Back</button>` : `<a class="btn ghost" href="#tour">Leave</a>`}<button class="btn" id="next">${step === n - 1 ? "Read it through" : "Next"}</button></div>
+  </main>${footer()}`;
+}
+function validate(g, step){
+  const a = draftFor(g), errs = {};
+  SECTIONS[step].fields.forEach(f => { if(f.req && shown(f, a) && blank(a[f.k])) errs[f.k] = f.t === "allergy" ? "Please choose No allergies or tick each one that applies." : "Please fill this in."; });
+  ui.errors = errs;
+  return !Object.keys(errs).length;
+}
+
+/* ---------- Team ---------- */
+const TABS = [["overview","Overview"],["kitchen","Kitchen"],["ski","Ski hire and lessons"],["rooms","Rooms and après"],["travel","Travel and health"],["guests","Each guest"]];
+function guestName(g){ const a = g.a || {}; return esc(a.name || g.name) + (isChild(a) && a.age ? ` <span class="muted small">(${esc(a.age)})</span>` : ""); }
+function allergyBox(){
+  const list = answered().filter(g => hasAllergy(g.a));
+  if(!list.length) return `<div class="card"><h3>Allergies</h3><p class="muted" style="margin:0">No allergies reported so far.</p></div>`;
+  return `<div class="alert"><h3>Allergies</h3><ul style="margin:0;padding-left:18px">${list.map(g => `<li><b>${guestName(g)}</b>: <span class="red">${esc(g.a.allergies.filter(x => x !== "None").join(", "))}</span>. ${esc(g.a.allergyDetail)}</li>`).join("")}</ul>${missing().length ? `<p class="small" style="margin:10px 0 0">Not yet known for ${missing().map(g => esc(g.name)).join(" and ")}.</p>` : ""}</div>`;
+}
+function table(cols, rows){ return `<div class="tbl"><table><thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`; }
+function teamTab(){
+  const A = answered();
+  switch(ui.tab){
+  case "overview": {
+    const occ = A.filter(g => !blank(g.a.occasion));
+    const ski = A.filter(g => skiing(g.a));
+    return `<div class="stats"><div class="stat"><b>${S.guests.length}</b><span>guests</span></div><div class="stat"><b>${A.length} of ${S.guests.length}</b><span>answers in</span></div><div class="stat"><b class="${A.some(g => hasAllergy(g.a)) ? "red" : ""}">${A.filter(g => hasAllergy(g.a)).length}</b><span>with allergies</span></div><div class="stat"><b>${ski.length}</b><span>on the mountain</span></div><div class="stat"><b>${S.guests.filter(g => g.kind === "Child").length}</b><span>children</span></div></div>
+    ${allergyBox()}
+    <div class="card"><h3>The group</h3>${table(["Guest","Answers","Diet","On the mountain"], S.guests.map(g => `<tr><td><span class="avatar">${esc(initials(g.name))}</span>${guestName(g)}</td><td>${g.status === "in" ? '<span class="status s-in">In</span>' : g.status === "sent" ? '<span class="status s-sent">Link sent</span>' : '<span class="status s-waiting">Not started</span>'}</td><td>${g.a ? show(g.a.diet) : ""}</td><td>${g.a ? (skiing(g.a) ? esc(g.a.disc + ", " + (g.a.ability || "").toLowerCase()) : "Not skiing") : ""}</td></tr>`))}</div>
+    <div class="card"><h3>Dates to remember</h3>${occ.length ? occ.map(g => `<p style="margin:0 0 6px">${esc(g.a.occasion)} <span class="muted small">From ${esc(g.a.name)}.</span>${g.a.surprise === "Yes, keep it quiet" ? '<span class="surprise">Surprise</span>' : ""}</p>`).join("") : '<p class="muted" style="margin:0">Nothing yet.</p>'}</div>
+    <div class="card"><h3>Main contact</h3><p style="margin:0">${esc(S.organiser.name)} · ${esc(S.organiser.phone)}</p></div>`;
+  }
+  case "kitchen":
+    return `${allergyBox()}<div class="card"><h3>Meals and drinks</h3>${table(["Guest","Diet","Would rather not eat","Breakfast","Morning drink","Wine","Drinks","Children's tea"], A.map(g => `<tr><td>${guestName(g)}</td><td>${show(g.a.diet)}</td><td>${show(g.a.dislikes)}</td><td>${show([g.a.wake, g.a.breakfast].filter(Boolean).join(", "))}</td><td>${show(g.a.hot)}</td><td>${isChild(g.a) ? '<span class="muted">Child</span>' : show(g.a.wine)}</td><td>${show(g.a.drinks)}</td><td>${isChild(g.a) ? show(g.a.kidsTea) : ""}</td></tr>`))}</div>`;
+  case "ski": {
+    const sk = A.filter(g => skiing(g.a));
+    const lessons = ["Ski school group","Private instructor","Mountain guide"].map(l => [l, sk.filter(g => g.a.lessons === l)]).filter(x => x[1].length);
+    return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Ski shop order</h3><button class="btn small" id="copy-order">Copy the ski shop order</button></div>
+    <p class="muted small">Sizes for hire. Weight is shown here only.</p>
+    ${table(["Guest","Ski or board","Level","Hire","Height","Weight","Shoe (EU)","Helmet","Lift pass"], sk.map(g => { const a = g.a; return `<tr><td>${guestName(g)}</td><td>${show(a.disc)}</td><td>${show(a.ability)}</td><td>${show(a.hire)}</td><td>${needsSkis(a) ? show(a.height) + " cm" : ""}</td><td>${needsSkis(a) ? show(a.weight) + " kg" : ""}</td><td>${needsBoots(a) ? show(a.shoe) : ""}</td><td>${show(a.helmet)}</td><td>${show(a.pass)}</td></tr>`; }))}</div>
+    <div class="card"><h3>Lessons to book</h3>${lessons.length ? lessons.map(([l, gs]) => `<p style="margin:0 0 6px"><b>${esc(l)}:</b> ${gs.map(g => `${esc(g.a.name)} (${esc((g.a.disc||"").toLowerCase())}, ${esc((g.a.ability||"").toLowerCase())}${isChild(g.a) && g.a.age ? ", age " + esc(g.a.age) : ""})`).join("; ")}</p>`).join("") : '<p class="muted" style="margin:0">None requested.</p>'}
+    ${A.filter(g => skiing(g.a) && g.a.lessons !== "No lessons" && !blank(g.a.instructor)).map(g => `<p class="small" style="margin:10px 0 0"><b>For the instructor:</b> ${esc(g.a.name)}: ${esc(g.a.instructor)}</p>`).join("")}</div>`;
+  }
+  case "rooms":
+    return `<div class="card"><h3>Rooms</h3>${table(["Guest","Pillows","Temperature","Notes"], A.map(g => `<tr><td>${guestName(g)}</td><td>${show(g.a.pillow)}</td><td>${show(g.a.temp)}</td><td>${show(g.a.roomNotes)}</td></tr>`))}</div>
+    <div class="card"><h3>Après</h3>${table(["Guest","After skiing"], A.map(g => `<tr><td>${guestName(g)}</td><td>${show(g.a.apres)}</td></tr>`))}</div>`;
+  case "travel": {
+    const T = S.travel;
+    return `<div class="card"><h3>Travel</h3><div class="menu"><dl><dt>Arrival</dt><dd>${esc(T.arrFlight)}<br>${esc(T.arrTime)}</dd><dt>Departure</dt><dd>${esc(T.depFlight)}<br>${esc(T.depTime)}</dd><dt>Transfer</dt><dd>${esc(T.transfer)}</dd><dt>Luggage</dt><dd>${esc(T.luggage)}</dd></dl></div></div>
+    <div class="card"><h3>Health and emergency contacts</h3><p class="muted small">Chalet manager only.</p>${table(["Guest","Health","Emergency contact"], A.map(g => `<tr><td>${guestName(g)}</td><td>${show(g.a.medical)}</td><td>${isChild(g.a) ? '<span class="muted">See parents</span>' : show(g.a.emergency)}</td></tr>`))}</div>`;
+  }
+  case "guests":
+    return A.map(g => `<div class="card menu"><h3><span><span class="avatar">${esc(initials(g.a.name))}</span>${guestName(g)}</span></h3>${SECTIONS.map(s => { const items = s.fields.filter(f => shown(f, g.a) && !blank(g.a[f.k]) && f.k !== "name").map(f => `<dt>${esc(f.l)}</dt><dd>${f.k === "allergies" ? (hasAllergy(g.a) ? `<span class="red">${esc(val(g.a.allergies))}</span>` : "No allergies") : esc(val(g.a[f.k]))}${f.unit ? " " + esc(f.unit) : ""}</dd>`).join(""); return items ? `<dl style="margin-top:10px">${items}</dl>` : ""; }).join("")}</div>`).join("") || '<p class="muted">No answers yet.</p>';
+  }
+}
+function viewTeam(){
+  const miss = missing();
+  return `${hero(esc(S.name), `${esc(S.code)} · ${fmtDate(S.arrive)} to ${fmtDate(S.depart)} · ${nights()} nights · ${esc(S.chalet)}`)}
+  <main class="wrap">
+    <div class="mgr no-print"><div class="row" style="justify-content:space-between"><div><b>Chalet manager</b><div class="small">${miss.length ? `Still to answer: ${miss.map(g => esc(g.name)).join(", ")}.` : "Everyone has answered."}</div></div>
+    <div class="row">${miss.length ? '<button class="btn small ghost" id="remind">Remind the organiser</button>' : ""}<button class="btn small" id="send-depts">Send to the teams</button></div></div></div>
+    <div class="tabs no-print" role="tablist">${TABS.map(([k, l]) => `<button class="tab${ui.tab === k ? " on" : ""}" data-tab="${k}" role="tab" aria-selected="${ui.tab === k}">${l}</button>`).join("")}</div>
+    ${teamTab()}
+    <div class="row no-print"><button class="btn ghost small" onclick="window.print()">Print this tab</button></div>
+  </main>${footer()}`;
+}
+function shopOrder(){
+  const lines = answered().filter(g => skiing(g.a)).map(g => { const a = g.a; return [a.name, a.disc, a.ability, a.hire, needsSkis(a) ? a.height + " cm" : "", needsSkis(a) ? a.weight + " kg" : "", needsBoots(a) ? "EU " + a.shoe : "", a.helmet, a.pass].filter(Boolean).join(" · "); });
+  return `${S.chalet}, ${S.name} (${S.code})\nCollect ${fmtDate(S.arrive)}, return ${fmtDate(S.depart)}\n\n${lines.join("\n")}`;
+}
+
+/* ---------- Router and events ---------- */
+function render(){
+  const [v, arg] = (location.hash.slice(1) || "tour").split("/");
+  const html = v === "organiser" ? viewOrganiser() : v === "guest" ? viewGuest(arg) : v === "team" ? viewTeam() : viewTour();
+  $("#app").innerHTML = html;
+}
+function currentGuest(){ const [v, id] = location.hash.slice(1).split("/"); return v === "guest" ? S.guests.find(g => g.id === id) : null; }
+function goStep(g, i){ ui.step[g.id] = i; ui.errors = {}; render(); window.scrollTo(0, 0); }
+
+document.addEventListener("input", e => {
+  const t = e.target, g = currentGuest();
+  if(t.dataset.k && g){ draftFor(g)[t.dataset.k] = t.value; save();
+    if(t.dataset.k === "occasion"){ const had = !!document.querySelector('[data-pick="surprise"]'); if(had !== !!t.value.trim()){ const pos = t.selectionStart; render(); const n = $("#f-occasion"); if(n){ n.focus(); n.setSelectionRange(pos, pos); } } }
+  }
+  if(t.dataset.travel){ S.travel[t.dataset.travel] = t.value; save(); }
+  if(t.id === "keep" && g){ draftFor(g).keep = t.checked; save(); }
+});
+document.addEventListener("change", e => { const g = currentGuest(); if(e.target.id === "keep" && g){ draftFor(g).keep = e.target.checked; save(); } });
+document.addEventListener("click", e => {
+  const b = e.target.closest("button, a"); if(!b) return;
+  const g = currentGuest(), d = b.dataset;
+  if(b.id === "reset"){ e.preventDefault(); try{ localStorage.removeItem(KEY); }catch(_){} S = seed(); ui.step = {}; ui.tab = "overview"; location.hash = "#tour"; render(); toast("Demo reset."); return; }
+  if(d.pick && g){ const a = draftFor(g); a[d.pick] = d.v; delete ui.errors[d.pick]; save(); render(); return; }
+  if(d.toggle && g){ const a = draftFor(g), arr = a[d.toggle] = a[d.toggle] || []; const i = arr.indexOf(d.v); i < 0 ? arr.push(d.v) : arr.splice(i, 1); save(); render(); return; }
+  if(d.allergy && g){ const a = draftFor(g); let arr = a.allergies || []; if(d.allergy === "None") arr = arr.includes("None") ? [] : ["None"]; else { arr = arr.filter(x => x !== "None"); const i = arr.indexOf(d.allergy); i < 0 ? arr.push(d.allergy) : arr.splice(i, 1); } a.allergies = arr; delete ui.errors.allergies; save(); render(); return; }
+  if(d.go !== undefined && g){ e.preventDefault(); goStep(g, +d.go); return; }
+  if(b.id === "next" && g){ const step = ui.step[g.id] || 0; if(validate(g, step)) goStep(g, step + 1); else { render(); const f = document.querySelector(".err"); if(f) f.scrollIntoView({block:"center", behavior:"smooth"}); } return; }
+  if(b.id === "send" && g){ const a = draftFor(g); g.a = JSON.parse(JSON.stringify(a)); g.name = a.name || g.name; g.kind = isChild(a) ? "Child" : "Adult"; g.age = isChild(a) ? a.age : undefined; g.status = "in"; save(); goStep(g, SECTIONS.length + 1); toast(hasAllergy(a) ? "Sent. The allergy alert went straight to the chef." : "Sent to the chalet team."); return; }
+  if(d.tab){ ui.tab = d.tab; render(); return; }
+  if(d.link){ const x = S.guests.find(y => y.id === d.link); if(x.status === "waiting") x.status = "sent"; save(); copy(location.href.split("#")[0] + "#guest/" + x.id, `Link for ${firstName(x.name)} copied. In use you would send it by WhatsApp or email.`); render(); return; }
+  if(b.id === "add-guest"){ const inp = $("#new-guest"), name = inp.value.trim(); if(!name) return inp.focus(); const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString(36).slice(-4); S.guests.push({id, name, kind:"Adult", status:"waiting", a:null}); save(); render(); toast(`${name} added.`); return; }
+  if(b.id === "party-link"){ copy(location.href.split("#")[0] + "#tour", "Group link copied. In use it opens an Add your name page."); return; }
+  if(b.id === "copy-order"){ copy(shopOrder(), "Ski shop order copied, ready to paste into an email."); return; }
+  if(b.id === "remind"){ toast("In use this sends the organiser a reminder listing who is missing."); return; }
+  if(b.id === "send-depts"){ toast("In use the chef, host and ski shop each get an email with their own list, allergies first."); return; }
+});
+document.addEventListener("keydown", e => { if(e.key === "Enter" && e.target.id === "new-guest") $("#add-guest").click(); });
+window.addEventListener("hashchange", () => { ui.errors = {}; render(); window.scrollTo(0, 0); });
+render();
+</script>
+</body>
+</html>
