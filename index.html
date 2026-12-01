@@ -26,9 +26,19 @@ h1{font-size:clamp(26px,5vw,38px)} h2{font-size:22px} h3{font-size:17px}
 .narrow{max-width:640px}
 .demo-bar{background:var(--ink);color:#e9e4da;font-size:13px;text-align:center;padding:6px 12px}
 .demo-bar a{color:#fff}
-.hero{position:relative;background:linear-gradient(180deg,#cfdde0 0%,#eef2f0 70%,var(--bg) 100%);overflow:hidden}
-.hero svg{display:block;width:100%;height:120px}
-.hero .wrap{padding-top:28px}
+.hero{position:relative;min-height:320px;display:flex;align-items:flex-end;background:#2b3a3f center/cover no-repeat;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,26,29,.10) 0%,rgba(18,26,29,.22) 45%,rgba(18,26,29,.74) 100%)}
+.hero .wrap{position:relative;width:100%;padding-top:70px;padding-bottom:26px}
+.hero .brand{color:#f1eadc}
+.hero h1{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hero .muted{color:#eef0ec}
+@media (max-width:600px){.hero{min-height:240px}}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:0 0 16px}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.team img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;border-radius:12px;display:block;margin-bottom:8px}
+.sig{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
+.tab-who{display:flex;gap:12px;align-items:center;margin:0 0 14px}
 .brand{font-family:var(--serif);font-size:15px;color:var(--pine-d);letter-spacing:.02em}
 .muted{color:var(--muted)}
 .small{font-size:13px}
@@ -61,7 +71,7 @@ textarea{min-height:84px;resize:vertical}
 .progress span.done{background:var(--pine)}
 .progress span.now{background:var(--gold)}
 .sec-head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
-.who{width:52px;height:52px;border-radius:50%;background:var(--gold-bg);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-weight:600;flex:none}
+.who{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:top;flex:none;border:2px solid #fff;box-shadow:var(--shadow)}
 .foot-nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
 .menu{font-family:var(--serif)}
 .menu h3{border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:18px;display:flex;justify-content:space-between;align-items:baseline}
@@ -116,30 +126,30 @@ const needsBoots = a => skiing(a) && (a.hire === "Full hire" || a.hire === "Boot
 const hasAllergy = a => (a.allergies || []).some(x => x !== "None");
 
 const SECTIONS = [
-  {id:"about", title:"About you", who:"Host", lead:"So the team know who is who when you arrive.", fields:[
+  {id:"about", title:"About you", who:"host", img:"chalet-dusk", lead:"So the team know who is who when you arrive.", fields:[
     {k:"name", t:"text", l:"Your name", req:1},
     {k:"known", t:"text", l:"What would you like us to call you?"},
     {k:"kind", t:"choice", l:"Adult or child?", o:["Adult","Child (under 18)"], req:1},
     {k:"age", t:"num", l:"Age", unit:"years", show:isChild, req:1}
   ]},
-  {id:"diet", title:"Allergies and diet", who:"Chef", lead:"The chef reads this first. Please be exact.", fields:[
+  {id:"diet", title:"Allergies and diet", who:"chef", img:"chef-plating", lead:"The chef reads this first. Please be exact.", fields:[
     {k:"allergies", t:"allergy", l:"Any food allergies or intolerances?", req:1},
     {k:"allergyDetail", t:"textarea", l:"Tell us more: how severe is it, and do you carry medication?", show:hasAllergy, req:1},
     {k:"diet", t:"choice", l:"Your diet", o:["No special diet","Vegetarian","Vegan","Pescatarian","Halal","Kosher","Other"]},
     {k:"dislikes", t:"text", l:"Anything you would rather not eat?"}
   ]},
-  {id:"mornings", title:"Mornings", who:"Chef", lead:"Breakfast before the first lift.", fields:[
+  {id:"mornings", title:"Mornings", who:"chef", img:"breakfast", lead:"Breakfast before the first lift.", fields:[
     {k:"wake", t:"choice", l:"Usual breakfast time", o:["Before 7:30","7:30 to 8:30","8:30 to 9:30","After 9:30"]},
     {k:"breakfast", t:"choice", l:"Breakfast you enjoy most", o:["Full cooked","Eggs your way","Continental","Something quick"]},
     {k:"hot", t:"text", l:"Your morning drink, exactly as you like it"}
   ]},
-  {id:"evening", title:"Après and dinner", who:"Host", lead:"Coming in off the hill, and the evening after.", fields:[
+  {id:"evening", title:"Après and dinner", who:"host", img:"afternoon-tea", gallery:["mulled-wine","wine","fondue"], lead:"Coming in off the hill, and the evening after.", fields:[
     {k:"apres", t:"multi", l:"After skiing, you would like", o:["Afternoon tea and cake","Hot chocolate","Mulled wine","A beer by the fire","Hot tub","A nap"]},
     {k:"kidsTea", t:"choice", l:"An early children's tea?", o:["Yes, around 17:30","No, dinner with the adults"], show:isChild},
     {k:"wine", t:"choice", l:"Wine with dinner", o:["Red","White","Rosé","Any","No alcohol"], show:a => !isChild(a)},
     {k:"drinks", t:"text", l:"Favourite drinks"}
   ]},
-  {id:"ski", title:"On the mountain", who:"Ski", lead:"We book hire, lessons and lift passes before you arrive.", fields:[
+  {id:"ski", title:"On the mountain", who:"ski", img:"skier", gallery:["ski-school","boot-room","mountain-restaurant"], lead:"We book hire, lessons and lift passes before you arrive.", fields:[
     {k:"disc", t:"choice", l:"Skiing or snowboarding?", o:["Ski","Snowboard","Not this trip"], req:1},
     {k:"ability", t:"choice", l:"Your level", o:["First time","Beginner","Intermediate","Advanced","Expert and off-piste"], show:skiing, req:1},
     {k:"lessons", t:"choice", l:"Lessons", o:["Ski school group","Private instructor","Mountain guide","No lessons"], show:skiing},
@@ -151,20 +161,27 @@ const SECTIONS = [
     {k:"helmet", t:"choice", l:"Helmet", o:["Hire a helmet","Bringing my own"], show:skiing},
     {k:"pass", t:"choice", l:"Lift pass", o:["Full area","Local area","No pass"], show:skiing}
   ]},
-  {id:"room", title:"Your room", who:"Host", lead:"Small things that help you sleep.", fields:[
+  {id:"room", title:"Your room", who:"host", img:"bedroom", lead:"Small things that help you sleep.", fields:[
     {k:"pillow", t:"choice", l:"Pillows", o:["Soft","Firm","Hypoallergenic","No preference"]},
     {k:"temp", t:"choice", l:"Room temperature", o:["Cool","Warm","No preference"]},
     {k:"roomNotes", t:"text", l:"Anything else for your room?"}
   ]},
-  {id:"health", title:"Health and safety", who:"Mgr", lead:"Only the chalet manager sees this page.", fields:[
+  {id:"health", title:"Health and safety", who:"mgr", img:"valley-panorama", lead:"Only the chalet manager sees this page.", fields:[
     {k:"medical", t:"textarea", l:"Anything the team should know in an emergency?", hint:"Conditions, medication, recent injuries."},
     {k:"emergency", t:"text", l:"Emergency contact who is not on the trip (name and phone)", show:a => !isChild(a)}
   ]},
-  {id:"occasions", title:"Occasions", who:"Host", lead:"Anything to celebrate while you are with us?", fields:[
+  {id:"occasions", title:"Occasions", who:"host", img:"birthday-cake", lead:"Anything to celebrate while you are with us?", fields:[
     {k:"occasion", t:"textarea", l:"Birthday, anniversary or anything else during the stay?"},
     {k:"surprise", t:"choice", l:"Is it a surprise?", o:["Yes, keep it quiet","No"], show:a => !!(a.occasion||"").trim()}
   ]}
 ];
+const TEAM = {
+  host:{name:"Léa", role:"Chalet host", img:"host-portrait", line:"I look after your rooms, your après and your evenings."},
+  chef:{name:"Julien", role:"Chef", img:"chef-portrait", line:"Tell me everything. I cook around it."},
+  ski:{name:"Marco", role:"Driver and ski guide", img:"driver-portrait", line:"I book your hire, lessons and passes before you land."},
+  mgr:{name:"Léa", role:"Chalet manager", img:"host-portrait", line:"Only I see this page."}
+};
+const pic = n => `images/web/${n}.webp`;
 const FIELD = {}; SECTIONS.forEach(s => s.fields.forEach(f => FIELD[f.k] = f));
 
 /* ---------- Made-up booking ---------- */
@@ -212,15 +229,19 @@ function copy(text, msg){
   try{ navigator.clipboard.writeText(text).then(done, fallback); }catch(e){ fallback(); }
   function fallback(){ const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} ta.remove(); done(); }
 }
-const MOUNTAINS = `<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 78 L120 40 L210 70 L330 18 L430 64 L520 36 L640 82 L760 26 L880 70 L980 44 L1080 74 L1200 50 L1200 120Z" fill="#9fb7b6"/><path d="M300 30 L330 18 L360 32 L345 36 L330 30 L315 38Z M730 40 L760 26 L790 42 L772 44 L760 38 L746 46Z" fill="#fff"/><path d="M0 120 L0 96 L150 70 L260 92 L400 60 L560 98 L700 66 L860 100 L1000 74 L1200 96 L1200 120Z" fill="#6f8f8a"/><path d="M0 120 L0 108 L200 98 L420 112 L640 100 L900 114 L1200 102 L1200 120Z" fill="${'#f5f1e9'}"/></svg>`;
-function hero(title, sub){
-  return `<header class="hero"><div class="wrap"><div class="brand">${esc(S.company)} · ${esc(S.chalet)}, ${esc(S.resort)}</div><h1>${title}</h1>${sub ? `<p class="muted" style="margin:0">${sub}</p>` : ""}</div>${MOUNTAINS}</header>`;
+function hero(title, sub, img){
+  return `<header class="hero" style="background-image:url('${pic(img || "chalet-dusk")}')"><div class="wrap"><div class="brand">${esc(S.company)} · ${esc(S.chalet)}, ${esc(S.resort)}</div><h1>${title}</h1>${sub ? `<p class="muted" style="margin:0">${sub}</p>` : ""}</div></header>`;
+}
+const strip = names => `<div class="strip">${names.map(n => `<img src="${pic(n)}" alt="" loading="lazy">`).join("")}</div>`;
+function whoHead(key, title, lead){
+  const T = TEAM[key];
+  return `<div class="sec-head"><img class="who" src="${pic(T.img)}" alt="${esc(T.name)}"><div>${title ? `<h2 style="margin:0">${esc(title)}</h2>` : ""}${lead ? `<div class="muted small">${esc(lead)}</div>` : ""}<div class="sig">${esc(T.name)}, ${esc(T.role.toLowerCase())}</div></div></div>`;
 }
 const footer = () => `<footer class="wrap">Demo. ${esc(S.company)}, ${esc(S.chalet)}, ${esc(S.resort)} and every guest are made up. <a href="#tour">Back to the tour</a></footer>`;
 
 /* ---------- Tour ---------- */
 function viewTour(){
-  return `${hero("Guest preferences for chalet holidays", "What each guest likes, collected before they arrive and sent to the person who acts on it.")}
+  return `${hero("Guest preferences for chalet holidays", "What each guest likes, collected before they arrive and sent to the person who acts on it.", "chalet-dusk")}
   <main class="wrap">
     <div class="grid3" style="margin-bottom:16px">
       <div class="card"><div class="step-n">1</div><h3>The chalet company makes the booking</h3><p class="muted small" style="margin:0">It sends one link to the group organiser. Nothing goes out automatically.</p></div>
@@ -228,6 +249,7 @@ function viewTour(){
       <div class="card"><div class="step-n">3</div><h3>Each guest answers on their phone</h3><p class="muted small" style="margin:0">About ten minutes. Only the name and allergies are required. The organiser can see who has answered. The answers go only to the chalet team.</p></div>
       <div class="card"><div class="step-n">4</div><h3>Each team gets its own list</h3><p class="muted small" style="margin:0">Chef, host and ski shop each see what they need, allergies first. Answers are deleted 30 days after the stay unless the guest asks us to keep them.</p></div>
     </div>
+    ${strip(["breakfast","afternoon-tea","fondue","skier","hot-tub"])}
     <div class="card">
       <h2>Try it</h2>
       <p class="muted">The booking is the Bennett party: six guests, ${nights()} nights from ${fmtDate(S.arrive)}. Four have answered.</p>
@@ -235,8 +257,13 @@ function viewTour(){
         <a class="btn" href="#organiser">Be the organiser</a>
         <a class="btn" href="#guest/daniel">Be a guest (Daniel Shah)</a>
         <a class="btn ghost" href="#team">See the chalet team's page</a>
+        <a class="btn ghost" href="welcome.pdf" target="_blank" rel="noopener">Open the welcome pack (PDF)</a>
       </div>
       <p class="muted small" style="margin:14px 0 0">Fill in Daniel's answers, then open the chalet team's page to see them arrive. The ski shop order and the chef's allergy list update as you go.</p>
+    </div>
+    <div class="card">
+      <h2>The team the answers go to</h2>
+      <div class="team">${["host","chef","ski"].map(k => { const T = TEAM[k]; return `<div><img src="${pic(T.img)}" alt="${esc(T.name)}" loading="lazy"><b>${esc(T.name)}</b><div class="sig">${esc(T.role)}</div><p class="muted small" style="margin:4px 0 0">${esc(T.line)}</p></div>`; }).join("")}</div>
     </div>
   </main>${footer()}`;
 }
@@ -251,7 +278,7 @@ function viewOrganiser(){
     return `<div class="guest-row"><div><span class="avatar">${esc(initials(g.name))}</span><b>${esc(g.name)}</b><span class="muted small">${g.kind === "Child" ? " (child" + age + ")" : ""}</span> &nbsp;${st}</div>
       <div class="row">${g.status === "in" ? `<a class="btn small ghost" href="#guest/${g.id}">Change</a>` : `<a class="btn small ghost" href="#guest/${g.id}">Fill in for them</a><button class="btn small" data-link="${g.id}">Send ${esc(firstName(g.name))} a link</button>`}</div></div>`;
   }).join("");
-  return `${hero(`Welcome, ${esc(firstName(S.organiser.name))}`, `${esc(S.name)} · ${fmtDate(S.arrive)} to ${fmtDate(S.depart)} · ${nights()} nights`)}
+  return `${hero(`Welcome, ${esc(firstName(S.organiser.name))}`, `${esc(S.name)} · ${fmtDate(S.arrive)} to ${fmtDate(S.depart)} · ${nights()} nights`, "valley-panorama")}
   <main class="wrap narrow">
     <div class="card">
       <h2>Arriving and leaving</h2>
@@ -268,6 +295,11 @@ function viewOrganiser(){
       <h3>One link for everyone</h3>
       <p class="muted small">Easier for a big group: share one link in the group chat and each person adds their own name.</p>
       <button class="btn ghost small" id="party-link">Copy the group link</button>
+    </div>
+    <div class="card">
+      <h3>Your welcome pack</h3>
+      <p class="muted small">The chalet, the team, the piste map and where to eat, with your booking details.</p>
+      <a class="btn small" href="welcome.pdf" target="_blank" rel="noopener">Open the welcome pack (PDF)</a>
     </div>
   </main>${footer()}`;
 }
@@ -298,7 +330,7 @@ function viewGuest(id){
   const a = draftFor(g), step = ui.step[id] || 0, n = SECTIONS.length;
   const prog = `<div class="progress">${Array.from({length:n + 1}, (_, i) => `<span class="${i < step ? "done" : i === step ? "now" : ""}"></span>`).join("")}</div>`;
   if(step > n){
-    return `${hero(`Thank you, ${esc(firstName(a.known || a.name))}`, "The chalet team have your answers.")}
+    return `${hero(`Thank you, ${esc(firstName(a.known || a.name))}`, "The chalet team have your answers.", "hot-tub")}
     <main class="wrap narrow"><div class="card"><p>You can change your answers at any time before ${fmtDate(S.arrive)}. They are deleted 30 days after the stay unless you asked us to keep them.</p>
     <div class="row"><button class="btn ghost" data-go="0">Change my answers</button><a class="btn" href="#team">See what the chalet team sees</a></div>
     <p class="muted small" style="margin:14px 0 0">In the real system a guest would not see the team's page. It is here so you can follow the answers through.</p></div></main>${footer()}`;
@@ -308,15 +340,15 @@ function viewGuest(id){
       const items = s.fields.filter(f => shown(f, a) && !blank(a[f.k])).map(f => `<dt>${esc(f.l)}</dt><dd>${f.k === "allergies" || f.k === "allergyDetail" ? `<span class="${hasAllergy(a) ? "red" : ""}">${esc(f.k === "allergies" && !hasAllergy(a) ? "No allergies" : val(a[f.k]))}</span>` : esc(val(a[f.k]))}${f.unit ? " " + esc(f.unit) : ""}</dd>`).join("");
       return `<h3>${esc(s.title)} <a href="#" data-go="${i}">Change</a></h3>${items ? `<dl>${items}</dl>` : '<p class="muted small" style="font-family:var(--sans)">Nothing added.</p>'}`;
     }).join("");
-    return `${hero("Read it through", `${esc(a.name || g.name)} · ${esc(S.name)}`)}
+    return `${hero("Read it through", `${esc(a.name || g.name)} · ${esc(S.name)}`, "living-room")}
     <main class="wrap narrow">${prog}<div class="card menu">${secs}</div>
     <label class="card row" style="cursor:pointer"><input type="checkbox" id="keep" ${a.keep ? "checked" : ""}> <span>Keep my answers for my next stay with ${esc(S.company)}. Without this tick they are deleted 30 days after the stay.</span></label>
     <div class="foot-nav"><button class="btn ghost" data-go="${n - 1}">Back</button><button class="btn" id="send">Send to the chalet team</button></div></main>${footer()}`;
   }
   const s = SECTIONS[step];
-  return `${hero(step === 0 ? `Hello${a.name ? ", " + esc(firstName(a.name)) : ""}` : esc(s.title), `${esc(S.name)} · ${fmtDate(S.arrive)} · part ${step + 1} of ${n}`)}
+  return `${hero(step === 0 ? `Hello${a.name ? ", " + esc(firstName(a.name)) : ""}` : esc(s.title), `${esc(S.name)} · ${fmtDate(S.arrive)} · part ${step + 1} of ${n}`, s.img)}
   <main class="wrap narrow">${prog}
-    <div class="card"><div class="sec-head"><div class="who">${esc(s.who)}</div><div><h2 style="margin:0">${esc(s.title)}</h2><div class="muted small">${esc(s.lead)}</div></div></div>
+    <div class="card">${whoHead(s.who, s.title, s.lead)}${s.gallery ? strip(s.gallery) : ""}
     ${s.fields.filter(f => shown(f, a)).map(f => fieldHtml(f, a)).join("")}
     </div>
     <div class="foot-nav">${step > 0 ? `<button class="btn ghost" data-go="${step - 1}">Back</button>` : `<a class="btn ghost" href="#tour">Leave</a>`}<button class="btn" id="next">${step === n - 1 ? "Read it through" : "Next"}</button></div>
@@ -373,13 +405,15 @@ function teamTab(){
     return A.map(g => `<div class="card menu"><h3><span><span class="avatar">${esc(initials(g.a.name))}</span>${guestName(g)}</span></h3>${SECTIONS.map(s => { const items = s.fields.filter(f => shown(f, g.a) && !blank(g.a[f.k]) && f.k !== "name").map(f => `<dt>${esc(f.l)}</dt><dd>${f.k === "allergies" ? (hasAllergy(g.a) ? `<span class="red">${esc(val(g.a.allergies))}</span>` : "No allergies") : esc(val(g.a[f.k]))}${f.unit ? " " + esc(f.unit) : ""}</dd>`).join(""); return items ? `<dl style="margin-top:10px">${items}</dl>` : ""; }).join("")}</div>`).join("") || '<p class="muted">No answers yet.</p>';
   }
 }
+const TAB_WHO = {kitchen:["chef","The kitchen's list, allergies first."], ski:["ski","Hire sizes and lessons to book before arrival."], rooms:["host","Rooms and après, for the host."], travel:["mgr","Travel, health and emergency contacts. Manager only."]};
 function viewTeam(){
   const miss = missing();
-  return `${hero(esc(S.name), `${esc(S.code)} · ${fmtDate(S.arrive)} to ${fmtDate(S.depart)} · ${nights()} nights · ${esc(S.chalet)}`)}
+  return `${hero(esc(S.name), `${esc(S.code)} · ${fmtDate(S.arrive)} to ${fmtDate(S.depart)} · ${nights()} nights · ${esc(S.chalet)}`, "dining-table")}
   <main class="wrap">
     <div class="mgr no-print"><div class="row" style="justify-content:space-between"><div><b>Chalet manager</b><div class="small">${miss.length ? `Still to answer: ${miss.map(g => esc(g.name)).join(", ")}.` : "Everyone has answered."}</div></div>
     <div class="row">${miss.length ? '<button class="btn small ghost" id="remind">Remind the organiser</button>' : ""}<button class="btn small" id="send-depts">Send to the teams</button></div></div></div>
     <div class="tabs no-print" role="tablist">${TABS.map(([k, l]) => `<button class="tab${ui.tab === k ? " on" : ""}" data-tab="${k}" role="tab" aria-selected="${ui.tab === k}">${l}</button>`).join("")}</div>
+    ${TAB_WHO[ui.tab] ? whoHead(TAB_WHO[ui.tab][0], null, TAB_WHO[ui.tab][1]) : ""}
     ${teamTab()}
     <div class="row no-print"><button class="btn ghost small" onclick="window.print()">Print this tab</button></div>
   </main>${footer()}`;
